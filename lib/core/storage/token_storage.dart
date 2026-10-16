@@ -10,7 +10,7 @@ class TokenStorage {
   static final TokenStorage instance = TokenStorage._();
 
   final _storage = const FlutterSecureStorage(
-    aOptions: AndroidOptions(encryptedSharedPreferences: true),
+    aOptions: AndroidOptions(),
   );
 
   Future<void> _writeWeb(String key, String value) async {
