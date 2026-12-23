@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../constants/api_constants.dart';
 import '../storage/token_storage.dart';
+import 'mock_interceptor.dart';
 
 /// Callback type invoked when the refresh token flow fails and
 /// the user must be forcefully logged out at the Riverpod level.
@@ -31,6 +32,11 @@ class ApiClient {
       },
     ));
 
+    if (kUseMocks) {
+      // Demo mode: answer every request locally, never touch the network.
+      _dio.interceptors.add(MockInterceptor());
+      return;
+    }
     _dio.interceptors.add(_AuthInterceptor(_dio, _onForceLogout));
   }
 }
